@@ -1,8 +1,20 @@
-gridgo use git as the main cvs. So that we follow some generic rules which recommended by git:
+GridGo uses git as the main version control system. Thus we follow some generic rules which are recommended by git:
 
-1. branching everytime you can. 
-2. use pull request to ask owner to merge your changes to main branch (master).
+1. Branching everytime you can. 
+2. Use pull request to ask owner to merge your changes to main branch (master).
 
-notes:
-1. use your own branch for all change before merge to main branch (even you have enough permission).
-2. 
+### branching structure
+
+- `master` branch is used for RC/release builds
+- `dev` branch is used for development, but you should create your own branch from `dev` before merging into it (after you have enough testing to make sure it won't break `dev`).
+- After all features according to the roadmap have been completed, we will start release process.
+
+### release process
+
+After all features have been completed, a `code-freeze` process will begin, during this process testing will done and no pushes except fixes will be allow. When it is stable, corresponding RC tag version will be created. Then some alpha testing will happen, during this process only critical and security fixes will be allowed. After that the final version will be released.
+
+### maven builds
+
+- Nightly builds (SNAPSHOT) will be taken from `dev` branch (when it passes all test cases)
+- RC build will happen along with RC release
+- Final build will happen with final release
