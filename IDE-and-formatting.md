@@ -1,4 +1,4 @@
-All project in this repos use maven as dependencies resolver and build tool (some pom.xml may include ant task for custom task). So, every IDE which support maven project can be used. 
+All project in this repos use maven as dependencies resolver and build tool (some pom.xml may include ant scripts for custom task). So, every IDE which support maven project can be used. 
 
 For the best support from platform, we decide to use newest java11. So that your machine should have jdk-11 installed. Recommend vendor is Oracle. 
 
