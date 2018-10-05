@@ -11,7 +11,7 @@ GridGo uses git as the main version control system. Thus we follow some generic 
 
 ### release process
 
-1. After all features have been completed, a `code-freeze` process will begin, during this process testing will done and no pushes except fixes will be allow.
+1. After all features have been completed, a `code-freeze` process will begin, during this process testing will happen and no pushes except fixes will be allow.
 2. When it is stable, corresponding RC tag version will be created and `dev` branch will be merged into `master` branch. 
 3. Then some alpha testing will happen, during this process only critical and security fixes will be allowed. After that the final version will be released.
 
