@@ -11,10 +11,12 @@ GridGo uses git as the main version control system. Thus we follow some generic 
 
 ### release process
 
-After all features have been completed, a `code-freeze` process will begin, during this process testing will done and no pushes except fixes will be allow. When it is stable, corresponding RC tag version will be created. Then some alpha testing will happen, during this process only critical and security fixes will be allowed. After that the final version will be released.
+1. After all features have been completed, a `code-freeze` process will begin, during this process testing will done and no pushes except fixes will be allow.
+2. When it is stable, corresponding RC tag version will be created and `dev` branch will be merged into `master` branch. 
+3. Then some alpha testing will happen, during this process only critical and security fixes will be allowed. After that the final version will be released.
 
 ### maven builds
 
 - Nightly builds (SNAPSHOT) will be taken from `dev` branch (when it passes all test cases)
-- RC build will happen along with RC release
-- Final build will happen with final release
+- RC build will be taken from `master` and happen along with RC release
+- Final build will be taken from `master` and happen with final release
