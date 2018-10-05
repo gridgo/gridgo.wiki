@@ -1,0 +1,1 @@
+This article will outline some rules to make contributions smoothly.
