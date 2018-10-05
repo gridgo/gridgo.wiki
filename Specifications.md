@@ -4,6 +4,6 @@ GridGo is a framework aimed at creating microservices more easily. It provides e
 
 ### Configuration
 
-### Event-driven
-
 ### Gateway
+
+### Event-driven
