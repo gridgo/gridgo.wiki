@@ -31,7 +31,7 @@ To make sure all operations are asynchronous, both API will return a `Promise` (
 
 **Connector consumer**
 
-A consumer will listen for anything generating from the endpoint and emits corresponding event. Each consumer can be thought of as observable bounded/unbounded event stream. Stream can be merged, filtered, mapped or converted to another stream. Since ReactiveX is quite common, we will use RxJava for consumer. All consumers must implement the `Observable` interface, which we can `subscribe` on it. It's also easier to integrate with Stream processing framework like Flink.
+A consumer will listen for anything generating from the endpoint and emits corresponding event. Each consumer can be thought of as observable bounded/unbounded event stream. Stream can be merged, filtered, mapped or converted to another stream. Since ReactiveX is quite common, we will use RxJava for consumer. All consumers must implement the `Publisher` interface, which we can `subscribe` on it. It's also easier to integrate with Stream processing framework like Flink.
 
 **Messages correlation**
 
