@@ -2,7 +2,7 @@ Gateways and connectors are the I/O layer of GridGo.
 
 ### connector
 
-Connectors abstract the actual I/O connection using endpoints similar to Apache Camel. A connector can be created using an Endpoint, which is a URL with a predefined format. Generally the format of an endpoint will be:
+Connectors abstract the actual I/O connection using endpoints similar to Apache Camel. A connector can be created using an URI with a predefined format. Generally the format of the URI will be:
 <protocol>://<name>?<param1>=<value1>&<param2>=<value2>...
 
 GridGo will initially support the following protocol:
@@ -13,7 +13,11 @@ GridGo will initially support the following protocol:
 - nanomsg
 - WebSocket
 
-The endpoint syntax and parameters can be found at gridgo/gridgo-connectors
+The endpoint syntax and parameters can be found at gridgo/gridgo-connectors. To resolve an endpoint, we need a `ConnectorResolver`, which create a particular connector with the provided endpoint. Or the connector can also be created manually like any Java objects. Regardless of how connector is created, it must satisfied the following constraints:
+- It must take a key-value configuration
+- It must be annotated with `@Endpoint`
+- It must implement GridGo `ComponentLifecycle` interface
+- It must provide method to consume and produce messages (more details below)
 
 A connector will generally consist of producer and consumer, but that's not always the case. An example is HTTP, which only supports producer.
 
@@ -23,9 +27,11 @@ A connector producer will send messages to its respective endpoint. Their are 2 
 - `send(boolean waitForAck)`: a fire-and-forget communication. Messages are sent and discarded, no response will be provided.
 - `call()`: a RPC communication. Messages are sent and response will be provided. The actual implementations for each connector will be different, but all operations will be asynchronous. E.g: HTTP messages will be sent with Executor (HttpAsyncClient), while queue-based messages will be handled with request-reply pattern.
 
+To make sure all operations are asynchronous, both API will return a `Promise` (even for fire-and-forget with `waitForAck=false`, in that case it will return a SimplePromise will `null` response).
+
 **Connector consumer**
 
-A consumer will listen for anything generating from the endpoint and emits corresponding event. Its API will rely on the event handling mechanism from gridgo/gridgo-commons.
+A consumer will listen for anything generating from the endpoint and emits corresponding event. Each consumer can be thought of as observable bounded/unbounded event stream. Stream can be merged, filtered, mapped or converted to another stream. Since ReactiveX is quite common, we will use RxJava for consumer. All consumers must implement the `Observable` interface, which we can `subscribe` on it. It's also easier to integrate with Stream processing framework like Flink.
 
 **Messages correlation**
 
