@@ -3,7 +3,7 @@ Gateways and connectors are the I/O layer of GridGo.
 ### connector
 
 Connectors abstract the actual I/O connection using endpoints similar to Apache Camel. A connector can be created using an URI with a predefined format. Generally the format of the URI will be:
-<protocol>://<name>?<param1>=<value1>&<param2>=<value2>...
+`<protocol>://<name>?<param1>=<value1>&<param2>=<value2>...`
 
 GridGo will initially support the following protocol:
 
