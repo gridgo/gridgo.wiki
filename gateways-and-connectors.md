@@ -15,7 +15,7 @@ GridGo will initially support the following protocol:
 
 The endpoint syntax and parameters can be found at gridgo/gridgo-connectors. To resolve an endpoint, we need a `ConnectorResolver`, which create a particular connector with the provided endpoint. Or the connector can also be created manually like any Java objects. Regardless of how connector is created, it must satisfied the following constraints:
 - It must take a key-value configuration
-- It must be annotated with `@Endpoint`
+- It must be annotated with `@UriEndpoint`
 - It must implement GridGo `ComponentLifecycle` interface
 - It must provide method to consume and produce messages (more details below)
 
