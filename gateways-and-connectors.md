@@ -37,6 +37,46 @@ A consumer will listen for anything generating from the endpoint and emits corre
 
 Sometimes the producer and consumer must be coordinated with each other, e.g in case of WebSocket. If that's the case, they might want to share a `correlationId` field in message header.
 
+**Using connectors**
+
+API for creating and using connectors should be both flexible and simple.
+
+We can create the connectors using `ConnectorFactory`
+
+```java
+var connector = ConnectorFactory.createConnector("kafka://mytopic?brokers=127.0.0.1:1234");
+```
+
+By default, it will use `ClasspathConnectorResolver` to resolve the connector. Developer can optionally pass a `ConnectorResolver`:
+
+```java
+var connector = ConnectorFactory.createConnector("kafka://mytopic?brokers=127.0.0.1:1234", new MyConnectorResolver());
+```
+
+After the connector is created, it needs to start
+
+```java
+// start the connector
+connector.start();
+
+// or start only the producer/consumer
+connector.startProducer();
+connector.startConsumer();
+```
+
+All start methods are threadsafe, usually through the use of Atomic variables. After the connector is started, producer and consumer can be accessed using getter methods.
+
+```java
+// send the message in fire-and-forget mode
+connector.getProducer().send(message);
+
+// send the message in rpc mode
+connector.getProducer().call(message)
+         .done(result -> System.out.println("finished"))
+         .fail(ex -> System.out.println("failed"))
+         .always((result, ex) -> System.out.println("completed"));
+```
+
 ### gateway
 
 Gateway is another level of abstraction above Connector. It is the bridge between Connector and Handler, make it easier to create event-driven application. Several connectors can be bound to one gateway, after which any message routed to the gateway will be multicasted to the bound connectors.
