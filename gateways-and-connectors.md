@@ -92,6 +92,8 @@ Execution strategies are implementations of `ExecutionStrategy` and have a singl
 public void handle(ExecutionContext context);
 ```
 
+Like producer, consumer is also accessible via getter
+
 ```java
 // handle incoming messages using ObservableSource from RxJava
 connector.getConsumer().asObservable()
