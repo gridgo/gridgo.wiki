@@ -117,7 +117,7 @@ When using consumer as stream or iterable
 When you are done with the connector, you can close it
 
 ```java
-connector.shutdown();
+connector.stop();
 ```
 
 ### gateway
