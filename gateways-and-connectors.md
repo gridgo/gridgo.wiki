@@ -75,6 +75,21 @@ connector.getProducer().call(message)
          .done(result -> System.out.println("finished"))
          .fail(ex -> System.out.println("failed"))
          .always((result, ex) -> System.out.println("completed"));
+
+```
+
+By default, producer callback will be invoked in the same thread as the producer thread. Developer can also specify the producer and callback execution strategy separately.
+
+```java
+connector.getProducer()
+         .produceOn(someExecutionStrategy)
+         .invokeCallbackOn(anotherExecutionStrategy);
+```
+
+Execution strategies are implementations of `ExecutionStrategy` and have a single method:
+
+```java
+public void handle(ExecutionContext context);
 ```
 
 ```java
