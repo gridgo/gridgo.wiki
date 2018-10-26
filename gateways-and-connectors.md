@@ -75,6 +75,28 @@ connector.getProducer().call(message)
          .done(result -> System.out.println("finished"))
          .fail(ex -> System.out.println("failed"))
          .always((result, ex) -> System.out.println("completed"));
+
+// handle incoming messages using ObservableSource from RxJava
+connector.getConsumer().asObservable()
+         .subscribe(msg -> System.out.println("new message!"));
+
+// handle incoming messages using Iterable
+// note that this for-each is potentially unbounded, that means it can be an infinite loop
+for (Message msg : connector.getConsumer().asIterable()) {
+    System.out.println("new message!");
+}
+
+// handle incoming messages using Stream
+connector.getConsumer().asStream()
+         .map(...)
+         .filter(...)
+         .forEach(...);
+```
+
+When you are done with the connector, you can close it
+
+```java
+connector.shutdown();
 ```
 
 ### gateway
