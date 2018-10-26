@@ -106,11 +106,13 @@ for (Message msg : connector.getConsumer().asIterable()) {
 }
 
 // handle incoming messages using Stream
-connector.getConsumer().asStream()
+connector.getConsumer().asStream(false) // boolean parameter indicates whether using parallel or sequential stream
          .map(...)
          .filter(...)
          .forEach(...);
 ```
+
+When using consumer as stream or iterable
 
 When you are done with the connector, you can close it
 
