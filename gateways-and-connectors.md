@@ -75,7 +75,9 @@ connector.getProducer().call(message)
          .done(result -> System.out.println("finished"))
          .fail(ex -> System.out.println("failed"))
          .always((result, ex) -> System.out.println("completed"));
+```
 
+```java
 // handle incoming messages using ObservableSource from RxJava
 connector.getConsumer().asObservable()
          .subscribe(msg -> System.out.println("new message!"));
