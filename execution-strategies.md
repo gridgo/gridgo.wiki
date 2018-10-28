@@ -40,4 +40,10 @@ connector.getConsumer()
          .invokeCallbackOn(someExecutionStrategy);
 ```
 
-*Note: this is only applicable if callback is registered using `asObservable`*
+Note that this is only applicable if callback is registered using `subscribe()`. If you want to use strategy in case of `asIterable()`, `asStream` or `asObservable()`, you need to do it manually:
+
+```java
+connector.getConsumer().asStream()
+         .map(...).filter(...)
+         .forEach(msg -> strategy.handle(() -> handleMessage(msg));
+```
