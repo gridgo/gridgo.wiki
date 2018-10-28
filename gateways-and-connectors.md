@@ -86,11 +86,7 @@ connector.getProducer()
          .invokeCallbackOn(anotherExecutionStrategy);
 ```
 
-Execution strategies are implementations of `ExecutionStrategy` and have a single method:
-
-```java
-public void handle(ExecutionContext context);
-```
+More about execution strategies can be found [here](execution-strategies)
 
 Like producer, consumer is also accessible via getter
 
