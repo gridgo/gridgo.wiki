@@ -3,7 +3,7 @@ Execution strategies are a common part of GridGo. It allows choosing different i
 A strategy will have a single method:
 
 ```java
-public void handle(final @NonNull Runnable runnable);
+public void execute(final @NonNull Runnable runnable);
 ```
 
 which will execute the `runnable`. There are multiple built-in strategies:
