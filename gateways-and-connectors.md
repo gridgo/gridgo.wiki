@@ -91,7 +91,7 @@ More about execution strategies can be found [here](execution-strategies)
 Like producer, consumer is also accessible via getter
 
 ```java
-// handle incoming messages using ObservableSource from RxJava
+// handle incoming messages using Observable from RxJava
 connector.getConsumer().asObservable()
          .subscribe(msg -> System.out.println("new message!"));
 
@@ -107,8 +107,6 @@ connector.getConsumer().asStream(false) // boolean parameter indicates whether u
          .filter(...)
          .forEach(...);
 ```
-
-When using consumer as stream or iterable
 
 When you are done with the connector, you can close it
 
