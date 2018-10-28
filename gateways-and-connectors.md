@@ -19,7 +19,7 @@ The endpoint syntax and parameters can be found at gridgo/gridgo-connectors. To 
 - It must implement GridGo `ComponentLifecycle` interface
 - It must provide method to consume and produce messages (more details below)
 
-A connector will generally consist of producer and consumer, but that's not always the case. An example is HTTP, which only supports producer.
+A connector will generally consist of producer and consumer, but that's not always the case. An example is HTTP, which only supports producer because HTTP endpoint (producer) and HTTP engine (consumer) are two completely different things.
 
 **Connector producer**
 
