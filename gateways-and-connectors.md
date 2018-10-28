@@ -91,6 +91,9 @@ More about execution strategies can be found [here](execution-strategies)
 Like producer, consumer is also accessible via getter
 
 ```java
+// directly subscribe the event
+connector.getConsumer().subscribe(msg -> System.out.println("new message!"));
+
 // handle incoming messages using Observable from RxJava
 connector.getConsumer().asObservable()
          .subscribe(msg -> System.out.println("new message!"));
