@@ -30,7 +30,7 @@ connector.getProducer()
          .invokeCallbackOn(anotherExecutionStrategy);
 ```
 
-This is allow you to have different strategies for producing and handling. E.g you can have a `ExecutorExecutionStrategy` for producing messages and `DisruptorExecutionStrategy` for handling the response.
+This is allow you to have different strategies for producing and handling. E.g you can have a `ExecutorExecutionStrategy` for producing requests and `DisruptorExecutionStrategy` for handling the response.
 
 ### Execution Strategies in Consumer
 
