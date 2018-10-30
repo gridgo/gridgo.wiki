@@ -11,6 +11,7 @@ which will execute the `runnable`. There are multiple built-in strategies:
 - `DefaultExecutionStrategy`: Execute the action in the same thread as the caller
 - `ExecutorExecutionStrategy`: Execute the action in the supplied `ExecutorService`
 - `DisruptorExecutionStrategy`: Execute the action in the supplied `Disruptor`
+- `RoutingExecutionStrategy`: Execute the action based on the routing policy
 
 Usually the execution flow is:
 
