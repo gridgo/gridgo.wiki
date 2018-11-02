@@ -40,11 +40,3 @@ Execution Strategies in Consumer allow developers to configure how they want to 
 connector.getConsumer()
          .invokeCallbackOn(someExecutionStrategy);
 ```
-
-Note that this is only applicable if callback is registered using `subscribe()`. If you want to use strategy in case of `asIterable()`, `asStream` or `asObservable()`, you need to do it manually:
-
-```java
-connector.getConsumer().asStream()
-         .map(...).filter(...)
-         .forEach(msg -> strategy.execute(() -> handleMessage(msg)));
-```
