@@ -91,24 +91,7 @@ More about execution strategies can be found [here](execution-strategies)
 Like producer, consumer is also accessible via getter
 
 ```java
-// directly subscribe the event
 connector.getConsumer().subscribe(msg -> System.out.println("new message!"));
-
-// handle incoming messages using Observable from RxJava
-connector.getConsumer().asObservable()
-         .subscribe(msg -> System.out.println("new message!"));
-
-// handle incoming messages using Iterable
-// note that this for-each is potentially unbounded, that means it can be an infinite loop
-for (Message msg : connector.getConsumer().asIterable()) {
-    System.out.println("new message!");
-}
-
-// handle incoming messages using Stream
-connector.getConsumer().asStream(false) // boolean parameter indicates whether using parallel or sequential stream
-         .map(...)
-         .filter(...)
-         .forEach(...);
 ```
 
 When you are done with the connector, you can close it
