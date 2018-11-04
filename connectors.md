@@ -33,11 +33,11 @@ To make sure all operations are asynchronous, both API will return a `Promise` (
 
 A consumer will listen for anything generating from the endpoint and emits corresponding event. Each consumer can be thought of as observable bounded/unbounded event stream. Stream can be merged, filtered, mapped or converted to another stream. Since ReactiveX is quite common, we will use RxJava for consumer. It's also easier to integrate with Stream processing framework like Flink.
 
-### Messages correlation
+### messages correlation
 
 Sometimes the producer and consumer must be coordinated with each other, e.g in case of WebSocket. If that's the case, they might want to share a `correlationId` field in message header.
 
-### Using connectors
+### using connectors
 
 API for creating and using connectors should be both flexible and simple.
 
