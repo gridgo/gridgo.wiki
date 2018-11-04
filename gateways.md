@@ -41,3 +41,12 @@ var connector = appContext.openGateway("Orders")
 ```
 
 Attempting to open gateway with the same name will cause a `DuplicateGatewayException`
+
+To access an opened gateway:
+
+```java
+var gateway = appContext.findGateway("Orders"); // return a Optional<Gateway>
+if (gateway.isPresent()) {
+    // do some works with the gateway
+}
+```
