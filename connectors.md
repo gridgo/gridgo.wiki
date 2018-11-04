@@ -1,5 +1,7 @@
 Connectors are the I/O layer of GridGo. 
 
+### descriptions
+
 Connectors abstract the actual I/O connection using endpoints similar to Apache Camel. A connector can be created using an URI with a predefined format. Generally the format of the URI will be:
 `<protocol>://<name>?<param1>=<value1>&<param2>=<value2>...`
 
@@ -19,7 +21,7 @@ The endpoint syntax and parameters can be found at gridgo/gridgo-connectors. To 
 
 A connector will generally consist of producer and consumer, but that's not always the case. An example is HTTP, which only supports producer because HTTP endpoint (producer) and HTTP engine (consumer) are two completely different things.
 
-**Connector producer**
+### connector producer
 
 A connector producer will send messages to its respective endpoint. Their are 2 main API exposed by the producer:
 - `send(boolean waitForAck)`: a fire-and-forget communication. Messages are sent and discarded, no response will be provided.
@@ -27,15 +29,15 @@ A connector producer will send messages to its respective endpoint. Their are 2 
 
 To make sure all operations are asynchronous, both API will return a `Promise` (even for fire-and-forget with `waitForAck=false`, in that case it will return a SimplePromise will `null` response).
 
-**Connector consumer**
+### connector consumer
 
 A consumer will listen for anything generating from the endpoint and emits corresponding event. Each consumer can be thought of as observable bounded/unbounded event stream. Stream can be merged, filtered, mapped or converted to another stream. Since ReactiveX is quite common, we will use RxJava for consumer. It's also easier to integrate with Stream processing framework like Flink.
 
-**Messages correlation**
+### Messages correlation
 
 Sometimes the producer and consumer must be coordinated with each other, e.g in case of WebSocket. If that's the case, they might want to share a `correlationId` field in message header.
 
-**Using connectors**
+### Using connectors
 
 API for creating and using connectors should be both flexible and simple.
 
