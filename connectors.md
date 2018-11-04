@@ -82,7 +82,6 @@ By default, producer callback will be invoked in the same thread as the producer
 
 ```java
 connector.getProducer()
-         .produceOn(someExecutionStrategy)
          .invokeCallbackOn(anotherExecutionStrategy);
 ```
 
