@@ -50,3 +50,9 @@ if (gateway.isPresent()) {
     // do some works with the gateway
 }
 ```
+
+or access the list of opened gateway
+
+```java
+var gateways = appContext.getGateways(); // return a List<Gateway>
+```
