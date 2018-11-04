@@ -1,6 +1,4 @@
-Gateways and connectors are the I/O layer of GridGo. 
-
-### connector
+Connectors are the I/O layer of GridGo. 
 
 Connectors abstract the actual I/O connection using endpoints similar to Apache Camel. A connector can be created using an URI with a predefined format. Generally the format of the URI will be:
 `<protocol>://<name>?<param1>=<value1>&<param2>=<value2>...`
@@ -99,9 +97,3 @@ When you are done with the connector, you can close it
 ```java
 connector.stop();
 ```
-
-### gateway
-
-Gateway is another level of abstraction above Connector. It is the bridge between Connector and Handler, make it easier to create event-driven application. Several connectors can be bound to one gateway, after which any message routed to the gateway will be multicasted to the bound connectors.
-
-![gateway](https://github.com/gridgo/gridgo/blob/master/design/gateway.png)
