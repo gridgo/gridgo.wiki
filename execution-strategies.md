@@ -22,14 +22,12 @@ Usually the execution flow is:
 
 ### Execution Strategies in Producer
 
-Execution Strategies in Producer allow developers to configure how they want to send (produce) the messages and how they want to handle the response, separately.
+Execution Strategies in Producer allow developers to configure how they want to handle the response for RPC messages.
 
 ```java
 connector.getProducer()
          .invokeCallbackOn(anotherExecutionStrategy);
 ```
-
-This is allow you to have different strategies for producing and handling. E.g you can have a `ExecutorExecutionStrategy` for producing requests and `DisruptorExecutionStrategy` for handling the response.
 
 ### Execution Strategies in Consumer
 
