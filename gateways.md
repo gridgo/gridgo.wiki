@@ -34,6 +34,8 @@ var appContext = new GridGoContext();
 var connector = appContext.openGateway("Orders")
                           .attachConnector("kafka:orders?brokers=127.0.0.1")
                           .attachConnector(someConnector)
-                          .subscribe(handler1).withPolicy(somePolicy).finish()
-                          .subscribe(handler2).when(someCondition).with(someStrategy).finish();
+                          .subscribe(handler1).withPolicy(somePolicy).finishSubscribing()
+                          .subscribe(handler2).when(someCondition).with(someStrategy).finishSubscribing();
 ```
+
+Attempting to open gateway with the same name will cause a `DuplicateGatewayException`
