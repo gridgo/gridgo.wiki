@@ -9,3 +9,31 @@ Gateway comprises of Incoming Sink and Outgoing Sink:
 ### incoming sink
 
 This sink accepts events from various types of dispatcher, including *consumers*, *timers*, *producer* and *programmatically from handlers*.
+
+1. Consumers: Consumers read messages from a datasources (file, message queues, etc.) or accept messages from external system (e.g using a web server), then convert it to a `Message` and put into the Gateway's incoming sink.
+
+2. Timers: Timers schedule messages to be generated and be put into the incoming sink. Each timer will accept a `Supplier<Message>`.
+
+3. Producers: Response from the producers can be put it into the incoming sink, making them available to be consumed by other handlers.
+
+4. Handlers: handlers can manually create the message and programmatically put it into the incoming sink.
+
+After a message is put into the incoming sink, it will be routed to different handlers based on the configured policies and rules. The corresponding handlers will then be executed with the following parameters:
+
+- `executionContext`: contains the `Message` to be consumed, the `DeferredObject` to be fulfilled and the caller (the gateway that this message comes from). Only the first call to resolve() or reject() will be considered, after that all subsequent calls are ignored.
+- `applicationContext`: contains all application-related information, including access to gateways, configurations, etc.
+
+### outgoing sink
+
+### using gateways
+
+To create a gateway, attach connectors and bind handlers
+
+```java
+var appContext = new GridGoContext();
+var connector = appContext.openGateway("Orders")
+                          .attachConnector("kafka:orders?brokers=127.0.0.1")
+                          .attachConnector(someConnector)
+                          .subscribe(handler1).withPolicy(somePolicy).finish()
+                          .subscribe(handler2).when(someCondition).with(someStrategy).finish();
+```
