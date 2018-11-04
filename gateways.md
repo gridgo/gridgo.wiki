@@ -25,6 +25,8 @@ After a message is put into the incoming sink, it will be routed to different ha
 
 ### outgoing sink
 
+### execution strategies
+
 ### using gateways
 
 To create a gateway, attach connectors and bind handlers
