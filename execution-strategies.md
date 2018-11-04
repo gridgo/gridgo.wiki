@@ -26,7 +26,6 @@ Execution Strategies in Producer allow developers to configure how they want to 
 
 ```java
 connector.getProducer()
-         .produceOn(someExecutionStrategy)
          .invokeCallbackOn(anotherExecutionStrategy);
 ```
 
