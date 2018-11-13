@@ -1,4 +1,4 @@
-Gateway is a level of abstraction above Connector. It is the bridge between Connector and Handler, make it easier to create event-driven application. Several connectors can be attached to one gateway, after which any requests routed to the gateway will be multicasted to the attached connectors' producers.
+Gateway is a level of abstraction above Connector. It is the bridge between Connector and Handler, making it easier to create event-driven application. Several connectors can be attached to one gateway, after which any requests routed to the gateway will be multicasted to the attached connectors' producers.
 
 The complete architecture of gateways is:
 
