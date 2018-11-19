@@ -29,6 +29,13 @@ More about Connector and available endpoints can be found [here](https://github.
 
 `handleMessages` is actually a implementation of `Processor`, which will take 2 arguments: a `RoutingContext` containing information about the current request and the `GridgoContext` the request is associated with.
 
+```java
+private void handleMessages(RoutingContext rc, GridgoContext gc) {
+    var msg = rc.getMessage();
+    // do something with the request message
+}
+```
+
 You can also specify a condition and `ExecutionStrategy` for the subscription. If you specify a condition, the `Processor` will only be executed if the condition is satisfied.
 
 ```java
@@ -57,7 +64,7 @@ Runtime.getRuntime().addShutdownHook(new Thread(context::stop));
 Many Connectors require responses or acknowledgements from Processors, e.g in a HTTP server, you need to send the response back to client, or in Kafka you need to send acknowledgement back to KafkaConnector, so it will commit the message. This is done using the `Deferred` object in `RoutingContext`
 
 ```java
-public void handleMessages(RoutingContext rc, GridgoContext gc) {
+private void handleMessages(RoutingContext rc, GridgoContext gc) {
     // do some work to get the response
     // Gridgo favors asynchronous over synchronous, so your method shouldn't block
     rc.getDeferred().resolve(response);
