@@ -33,7 +33,7 @@ You can also specify a condition and `ExecutionStrategy` for the subscription. I
 
 ```java
 var gateway = context.openGateway("myGateway")
-                     .attachConnector("kafka:mytopic") // you will likely to attach a connector to do something useful with gateway
+                     .attachConnector("kafka:mytopic") // you will likely need to attach a connector to do something useful with gateway
                      .subscribe(this::handleMessages) // subscribe for incoming messages
                      .when("payload.body.data > 1") // only execute the Processor if payload body is numeric and greater than 1
                      .finishSubscribing().get();
