@@ -47,7 +47,7 @@ context.start();
 // Also when you are done with the context, stop it
 context.stop();
 // Or register a shutdown hook
-Runtime.getRuntime().addShutdownHook(new Thread(context::stop);
+Runtime.getRuntime().addShutdownHook(new Thread(context::stop));
 ```
 
 ## advanced topics
