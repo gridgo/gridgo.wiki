@@ -5,7 +5,7 @@ Build status, coverage, releases for all branches
 [![Build Status](https://travis-ci.org/gridgo/gridgo.svg?branch=master)](https://travis-ci.org/gridgo/gridgo)
 [![Coverage Status](https://coveralls.io/repos/github/gridgo/gridgo/badge.svg?branch=master&maxAge=86400)](https://coveralls.io/github/gridgo/gridgo?branch=master)
 
-Release: `0.1.0`
+Release: `0.1.2`
 
 ## develop
 
