@@ -12,6 +12,8 @@ Because the engine can be changed, so we need a way to convert from one engine t
 
 We can also make use of the existing Connector framework, so we don't need to duplicate code.
 
+Another important thing is that we should store the version number of the records, so we can use them when running the replaying/compacting. Version mismatch is quite a problem to deal with. In the worst case, developer will need to manually patch/upgrade the records.
+
 2. Compacting the events:
 
 This can be a parallel thread doing the compression job. Ideally, it would get the latest records, and replaying every events until that, then store the compacted version. Everything else can be deleted (*Notes*: if the data storage is not local, then the compression job should be careful when deleting old data, since other applications might need it). The second time, it would first load the compacted version, and replay all events since the last compacted index until the new last records, then store the compacted version again.
