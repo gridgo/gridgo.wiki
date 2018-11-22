@@ -1,5 +1,7 @@
 Journaling is the ability to persists incoming requests so that they can be replayed later. It's crucial for a in-memory engine since RAM is volatile. Journaling matches perfectly with event-driven programming, especially event sourcing model. This proposal is to implement Journaling in Gridgo, based on the LMAX architecture.
 
+## idea
+
 There are 3 parts of Journaling that can be discussed independently: storing the events, replaying the events and compacting the events.
 
 1. Storing the events:
@@ -17,6 +19,7 @@ This can be a parallel thread doing the compression job. Ideally, it would get t
 To be able to do this, the application might need to configure how they want to aggregate the records.
 
 3. Replaying the events:
+
 This will be executed when the application starts, to restores the old state of the application. It will executed one by one. If the backend logic has changes, there can be mismatches since the records is still the old version, and the calculated state might not be the last state of the application. Otherwise this is straightforward.
 
 ## actual proposal
