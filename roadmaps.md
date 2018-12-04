@@ -5,6 +5,9 @@
 
 ### roadmap 0.2.0
 
-- connector: http, sqlite, redis, elasticsearch, jetty-http, rockdb
+- connector: http, file, jetty-http
+
+### roadmap 0.3.0
+
+- connector: sqlite, rockdb, redis, elasticsearch
 - journalling
-- replication
