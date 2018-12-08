@@ -11,4 +11,5 @@
 ### roadmap 0.3.0
 
 - connector: sqlite, rockdb, redis, elasticsearch
+- optimize latency
 - journalling
