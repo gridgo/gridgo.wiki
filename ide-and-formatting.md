@@ -8,7 +8,7 @@ The recommended IDE is Eclipse (the version which supports Java 11, of course). 
 
 ### format
 
-1. Using soft tab with length 4 (which is default in eclipse).
+1. Using space with length 4, identation by column.
 2. Maximum line width should be 120.
 3. Other formats will use eclipse default settings.
 
