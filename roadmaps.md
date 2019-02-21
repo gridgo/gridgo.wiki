@@ -16,3 +16,4 @@
 ### roadmap 0.4.0
 
 - connector: jdbc, scheduler
+- new components: gridgo-boot, gridgo-extras
