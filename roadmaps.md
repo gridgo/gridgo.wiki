@@ -12,4 +12,7 @@
 
 - connector: sqlite, rockdb, redis, elasticsearch
 - optimize latency
-- journalling
+
+### roadmap 0.4.0
+
+- connector: jdbc, scheduler
