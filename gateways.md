@@ -32,7 +32,7 @@ After a message is put into the incoming sink, it will be routed to different ha
 To create a gateway, attach connectors and bind handlers
 
 ```java
-var appContext = new GridGoContext();
+var appContext = new GridgoContext();
 var connector = appContext.openGateway("Orders")
                           .attachConnector("kafka:orders?brokers=127.0.0.1")
                           .attachConnector(someConnector)
